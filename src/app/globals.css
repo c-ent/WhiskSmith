@@ -240,6 +240,10 @@ h2 {
   text-wrap: balance;
 }
 
+#quiz h2 {
+  min-height: 2.3em;
+}
+
 .word {
   display: inline-block;
   opacity: 0;
