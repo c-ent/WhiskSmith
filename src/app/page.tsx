@@ -348,10 +348,10 @@ export default function Home() {
     try {
       await navigator.clipboard.writeText(text);
       setCopyFallbackText(null);
-      setCopied(exportedCard ? "Saved card & copied ✓" : "Copied to clipboard ✓");
+      setCopied(exportedCard ? "Saved ✓" : "Copied ✓");
     } catch {
       setCopyFallbackText(text);
-      setCopied(exportedCard ? "Card saved · select text below" : "Copy blocked: select text below");
+      setCopied(exportedCard ? "Saved · copy" : "Copy below");
     }
 
     if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
@@ -447,11 +447,11 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <div ref={quizChipsRef} className="chips">
-            {ingredients.map((ingredient, ingredientIndex) => (
-              <span key={`${ingredientIndex}-${ingredient}`} className="chip">{ingredient}</span>
-            ))}
-          </div>
+        </div>
+        <div ref={quizChipsRef} className="chips">
+          {ingredients.map((ingredient, ingredientIndex) => (
+            <span key={`${ingredientIndex}-${ingredient}`} className="chip">{ingredient}</span>
+          ))}
         </div>
       </section>
 
@@ -468,22 +468,43 @@ export default function Home() {
           </h1>
         )}
         <p className="sub">{personas[persona][1]}</p>
-        <div className="chips">
-          {screen === "result" && ingredients.map((ingredient, ingredientIndex) => (
-            <span
-              key={`${ingredientIndex}-${ingredient}`}
-              className="chip"
-              style={{ animationDelay: `${ingredientIndex * 0.1 + 0.4}s` }}
-            >
-              {ingredient}
-            </span>
-          ))}
-        </div>
+        {screen === "result" && ingredients.length > 0 && (
+          <p className="recipe-line" aria-label="Selected ingredients">
+            {ingredients.join(" · ")}
+          </p>
+        )}
         <div className="acts">
-          <button className="btn" onClick={save} aria-live="polite">
-            {copied || "Save drink card"}
-          </button>
           <button className="btn ghost" onClick={begin}>Retake quiz</button>
+          <button
+            type="button"
+            className="btn dl-act"
+            onClick={save}
+            aria-live="polite"
+            aria-label={copied ? String(copied) : "Download drink card"}
+            title={copied ? String(copied) : "Download drink card"}
+          >
+            {copied ? (
+              <svg className="dl-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 10.5 8.25 14.25 15.5 6.5"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            ) : (
+              <svg className="dl-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 3.25v9.5m0 0-3.5-3.5m3.5 3.5 3.5-3.5M4 15.75h12"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </button>
         </div>
         {copyFallbackText && (
           <div className="copy-fallback">

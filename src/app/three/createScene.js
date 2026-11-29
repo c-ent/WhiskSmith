@@ -1,6 +1,5 @@
 import * as THREE from 'three'
 import { Q } from '../data.js'
-import { createIngredientTexture } from './ingredientIcons.js'
 
 // Imperative Three.js scene. React talks to it through the returned API.
 export function createScene(canvas, options = {}){
@@ -164,42 +163,12 @@ const N=isMobile?240:600,dp=new Float32Array(N*3);for(let i=0;i<N*3;i++)dp[i]=(M
 const dG=new THREE.BufferGeometry();dG.setAttribute('position',new THREE.BufferAttribute(dp,3));
 const dust=new THREE.Points(dG,new THREE.PointsMaterial({size:.07,map:dot,alphaTest:.02,color:0xf3ead6,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
 /* confetti */
-const CN=isMobile?100:160,cp=new Float32Array(CN*3).fill(999),cc=new Float32Array(CN*3),cv=[],pal=[0xf3ead6,0xb7e08a,0xe0607e,0xf6a93b,0xffd1dc].map(h=>new THREE.Color(h));
+const CN=isMobile?28:42,cp=new Float32Array(CN*3).fill(999),cc=new Float32Array(CN*3),cv=[],pal=[0xf3ead6,0xb7e08a,0xe0607e,0xf6a93b,0xffd1dc].map(h=>new THREE.Color(h));
 for(let i=0;i<CN;i++){const c=pal[i%5];cc.set([c.r,c.g,c.b],i*3);cv.push([0,0,0,0])}
 const cG=new THREE.BufferGeometry();cG.setAttribute('position',new THREE.BufferAttribute(cp,3));cG.setAttribute('color',new THREE.BufferAttribute(cc,3));
-const conf=new THREE.Points(cG,new THREE.PointsMaterial({size:.16,map:dot,alphaTest:.05,vertexColors:true}));conf.visible=false;scene.add(conf);
+const conf=new THREE.Points(cG,new THREE.PointsMaterial({size:.09,map:dot,alphaTest:.05,transparent:true,opacity:.78,depthWrite:false,vertexColors:true}));conf.visible=false;scene.add(conf);
 let confettiActive=false;
-function burst(){confettiActive=true;conf.visible=true;for(let i=0;i<CN;i++){const a=Math.random()*6.28,s=.04+Math.random()*.1;cp.set([D.position.x,D.position.y+1.5,0],i*3);cv[i]=[Math.cos(a)*s,.06+Math.random()*.12,Math.sin(a)*s*.6,1]}}
-/* ingredient medallions */
-const texSize=isMobile?256:512;
-const TC={},tx=e=>TC[e]||(TC[e]=createIngredientTexture(THREE,e,texSize));
-const INTRO=['🫐','🍓','🌿','🍋','🥭','🍵','☕','🍦','✨','🥤'];
-const EM=[['🍵','☕','🫖','🧋'],['🍓','🥭','🫐','🍋'],['🍮','🍯','🟤','🍇'],['🧀','🌸','🍫','🍃'],['🪵','🌱','🍫','🧂'],['🚩','🍋','🌿','🫐'],['🧊','⚫','❄️','💎'],['🍦','☁️','🍪','🍯'],['🫧','✨','🌸','🪩'],['🥤','🎋','🍓','🌟']];
-const medSegs=isMobile?24:36;
-const medGlassGeo=new THREE.CylinderGeometry(.48,.48,.04,medSegs);medGlassGeo.rotateX(Math.PI/2);
-const medRimGeo=new THREE.TorusGeometry(.485,.015,10,medSegs);
-const medFaceGeo=new THREE.CircleGeometry(.455,medSegs);
-function makeMedallion(symbol){
-  const g=new THREE.Group();
-  const glassM=new THREE.MeshPhysicalMaterial({color:0x2a1f1a,roughness:.2,metalness:.06,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:1.5,transparent:true,opacity:0,depthWrite:false});
-  const rimM=new THREE.MeshPhysicalMaterial({color:0xe6cfa8,roughness:.25,metalness:.55,clearcoat:1,envMapIntensity:1.4,transparent:true,opacity:0,depthWrite:false});
-  const faceM=new THREE.MeshStandardMaterial({map:symbol?tx(symbol):null,roughness:.32,metalness:.05,transparent:true,opacity:0,depthWrite:false});
-  const disc=new THREE.Mesh(medGlassGeo,glassM);
-  const rimRing=new THREE.Mesh(medRimGeo,rimM);
-  const front=new THREE.Mesh(medFaceGeo,faceM);front.position.z=.024;
-  const back=new THREE.Mesh(medFaceGeo,faceM);back.position.z=-.024;back.rotation.y=Math.PI;
-  g.add(disc,rimRing,front,back);
-  g.userData={
-    opacity:0,
-    setOpacity(a){this.opacity=a;glassM.opacity=a*.62;rimM.opacity=a*.72;faceM.opacity=a},
-    setSymbol(sym){faceM.map=tx(sym);faceM.needsUpdate=true}
-  };
-  scene.add(g);
-  return g;
-}
-const cards=INTRO.map((e,i)=>{const m=makeMedallion(i<6?e:null);m.rotation.z=(i%2?.16:-.16);return m});
-function setCards(){cards.forEach((c,i)=>{if(S.ans[i]!==undefined)c.userData.setSymbol(EM[i][S.ans[i]])})}
-
+function burst(){confettiActive=true;conf.visible=true;for(let i=0;i<CN;i++){const a=Math.random()*6.28,s=.018+Math.random()*.045;cp.set([D.position.x,D.position.y+1.45,0],i*3);cv[i]=[Math.cos(a)*s,.035+Math.random()*.06,Math.sin(a)*s*.5,1]}}
 const col={p:new THREE.Color(0xe0607e),m:new THREE.Color(0x9ccf7c),f:new THREE.Color(0xfff4dc),d:new THREE.Color(0xe8a24a)};
 const tgt={p:new THREE.Color(0xe0607e),m:new THREE.Color(0x9ccf7c),f:new THREE.Color(0xfff4dc),d:new THREE.Color(0xe8a24a)};
 let iceN=7,bitsN=22,pearlN=0,garn=null,bump=0,mx=0,my=0,dwT=1;
@@ -223,7 +192,6 @@ function apply(){
     if(qi==8){bub.visible=v[0];if(v[1]!==null){glit.material.color.set(v[1]);glit.visible=true}}
     if(qi==9){setStraw(v[0],v[1]);straw.visible=true}});
   drops.visible=liqOn;
-  setCards();S.vis=S.ans.map(()=>1);
 }
 let disposed=false;
 function scheduleFrame(){if(raf===null&&!disposed&&!document.hidden)raf=requestAnimationFrame(frame)}
@@ -235,14 +203,14 @@ const onVisibility=()=>{if(document.hidden){if(raf!==null){cancelAnimationFrame(
 const onContextLost=e=>{e.preventDefault();if(raf!==null){cancelAnimationFrame(raf);raf=null}options.onContextLost?.()};canvas.addEventListener('webglcontextlost',onContextLost);
 const clock=new THREE.Clock();let spin=0,scv=.9,wob=0,finishTimer=null;
 function dropY(o,vis){const u=o.userData;if(vis&&!o.visible){u.off=1.8+Math.random();u.vel=0}o.visible=vis;if(u.off>0||u.vel){u.vel-=.012;u.off+=u.vel;if(u.off<0){u.off=0;u.vel=Math.abs(u.vel)>.012?-u.vel*.4:0}}return u.off||0}
-const flies=[],SN=isMobile?48:80,spp=new Float32Array(SN*3).fill(999),spv=[];for(let i=0;i<SN;i++)spv.push([0,0,0,0]);
+const SN=isMobile?48:80,spp=new Float32Array(SN*3).fill(999),spv=[];for(let i=0;i<SN;i++)spv.push([0,0,0,0]);
 const spGg=new THREE.BufferGeometry();spGg.setAttribute('position',new THREE.BufferAttribute(spp,3));
 const spPM=new THREE.PointsMaterial({size:.14,map:dot,alphaTest:.05,transparent:true,color:0xffffff});
 const splashPts=new THREE.Points(spGg,spPM);splashPts.visible=false;scene.add(splashPts);
 let splashActive=false;
 function splash(c){splashActive=true;splashPts.visible=true;spPM.color.set(c);const ty=D.position.y+1.5*scv;for(let i=0;i<SN;i++){const a=Math.random()*6.283,s=.02+Math.random()*.05;spp.set([D.position.x+Math.cos(a)*.3,ty,Math.sin(a)*.15],i*3);spv[i]=[Math.cos(a)*s,.05+Math.random()*.07,Math.sin(a)*s*.5,1]}}
 function colorFor(qi,ai){const v=Q[qi][1][ai][2];if(typeof v==='number')return v;if(Array.isArray(v)&&v[1]!==null&&typeof v[1]!=='boolean')return v[1];return qi===5?0xf5e9a0:0xcfeaff}
-function launch(qi,ai,cb){if(reducedMotion){cb?.();requestRender();return}const s=makeMedallion(EM[qi][ai]);s.userData.setOpacity(.95);const side=Math.random()<.5?-1:1;flies.push({s,cb,qi,ai,t0:clock.getElapsedTime(),sx:side*cam.position.z*.344*cam.aspect*.9,sy:D.position.y+1.2})}
+function launch(qi,ai,cb){cb?.();if(reducedMotion){requestRender();return}splash(colorFor(qi,ai));wob=1;bump=1;requestRender()}
 function frame(){
   raf=null;
   if(disposed||document.hidden)return;
@@ -272,14 +240,9 @@ function frame(){
   if(bub.visible&&!reducedMotion){const bq=bubG.attributes.position;for(let i=0;i<40;i++){let y=bq.getY(i)+.008+(i%5)*.001;if(y>.7)y=-1.35;bq.setY(i,y)}bq.needsUpdate=true;}
   for(const k2 in G){const g=G[k2],on=garn===k2;if(on)g.visible=true;g.userData.s+=((on?1:0)-g.userData.s)*(k||.12);g.scale.setScalar(Math.max(g.userData.s,.001));if(!on&&g.userData.s<.02)g.visible=false;if(k2==='flag'&&g.visible&&!reducedMotion){const f=g.userData.f,pa=f.geometry.attributes.position,b=f.userData.b;for(let j=0;j<pa.count;j++){const x0=b[j*3]+.35;pa.setZ(j,b[j*3+2]+Math.sin(x0*9-t*6)*.1*x0);pa.setY(j,b[j*3+1]+Math.sin(x0*7-t*5)*.02*x0)}pa.needsUpdate=true;f.geometry.computeVertexNormals()}}
   straw.rotation.z=-.1+(reducedMotion?0:Math.sin(t*1.5)*.015);if(glit.visible&&!reducedMotion)glit.rotation.y=t*.3;
-  for(let k=flies.length-1;k>=0;k--){const f=flies[k],p=(t-f.t0)/.8;if(p>=1){scene.remove(f.s);f.s.traverse(o=>{if(o instanceof THREE.Mesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}});flies.splice(k,1);f.cb();splash(colorFor(f.qi,f.ai));wob=1;bump=1;continue}const u=p*p*(3-2*p),ex=D.position.x,ey=D.position.y+1.6*scv,cx=(f.sx+ex)/2,cy=Math.max(f.sy,ey)+2.2,w=1-u;f.s.position.set(w*w*f.sx+2*w*u*cx+u*u*ex,w*w*f.sy+2*w*u*cy+u*u*ey,1.2);const sz=.95*(1-.7*u);f.s.scale.setScalar(sz);f.s.rotation.set(u*2.4,u*3.6,u*5*(f.sx>0?1:-1))}
   if(splashActive){let any=false;const sq=spGg.attributes.position;for(let i=0;i<SN;i++){const v=spv[i];if(v[3]>0){any=true;v[1]-=.006;v[3]-=.02;sq.setXYZ(i,sq.getX(i)+v[0],sq.getY(i)+v[1],sq.getZ(i)+v[2]);if(v[3]<=0)sq.setXYZ(i,999,0,0)}}sq.needsUpdate=true;if(!any){splashActive=false;splashPts.visible=false}}
   if(glit.visible)glit.material.opacity=reducedMotion?.75:.5+.4*Math.sin(t*3);
   slices.forEach((o,i)=>{o.visible=i<bitsN*.4;if(o.visible)o.material.color.copy(col.p).lerp(tmpc.set(1,1,1),.04)});
-  const hw=cam.position.z*.344*cam.aspect,rx=Math.min(3.6,hw*.88);
-  cards.forEach((c,i)=>{const a=(reducedMotion?0:t*.24)+i*(6.283/cards.length),want=S.mode==='intro'?(i<6?.92:0):(S.vis&&S.vis[i]?.88:0),cur=c.userData.opacity,next=cur+(want-cur)*(k||.08);c.userData.setOpacity(next);c.visible=next>.01;if(!c.visible)return;
-    const Rr=S.mode==='intro'?1:1.34;if(S.mode==='intro'){const sd=i<3?-1:1,xs=[.42,.74,1.04][i%3];c.position.set(sd*xs*rx*1.05,D.position.y+1.0-xs*xs*1.85+(reducedMotion?0:Math.sin(t+i)*.1),-1.2);c.rotation.set(reducedMotion?0:Math.sin(t*.7+i)*.12,reducedMotion?(sd*-.22):Math.cos(t*.6+i)*.26-sd*.18,(i%2?.14:-.14))}else{c.position.set(Math.cos(a)*rx*Rr,D.position.y+Math.sin(a*1.3+i*.4)*1.15+.32,-2.2+Math.sin(a)*.95);c.rotation.set(reducedMotion?0:Math.sin(t*.5+i)*.15,reducedMotion?0:Math.sin(a)*.35,(i%2?.12:-.12))}
-    const s=(S.mode==='intro'?1.35:.82)*(cam.aspect<.8?.58:1)*(S.mode==='intro'?1:1+Math.sin(a)*.1);c.scale.setScalar(s)});
   if(!reducedMotion){dust.rotation.y=t*.04;dust.position.y=Math.sin(t*.3)*.15}
   if(confettiActive){let any=false;const q=cG.attributes.position;for(let i=0;i<CN;i++){const v=cv[i];if(v[3]>0){any=true;v[1]-=.004;v[3]-=.008;q.setXYZ(i,q.getX(i)+v[0],q.getY(i)+v[1],q.getZ(i)+v[2]);if(v[3]<=0)q.setXYZ(i,999,0,0)}}q.needsUpdate=true;if(!any){confettiActive=false;conf.visible=false}}
   rim.position.x=-4+(reducedMotion?0:Math.sin(t*.7)*2);
@@ -323,7 +286,7 @@ return {
   apply(){apply();requestRender()},
   launch(qi,ai,cb){launch(qi,ai,cb)},
   back(a){S.ans=a.slice();apply();requestRender()},
-  finish(){S.mode='result';if(!reducedMotion){burst();finishTimer=setTimeout(burst,500)}requestRender()},
+  finish(){S.mode='result';if(!reducedMotion)burst();requestRender()},
   dispose(){
     disposed=true;
     if(raf!==null){cancelAnimationFrame(raf);raf=null}
@@ -339,7 +302,6 @@ return {
         materials.forEach(m=>{m.map?.dispose();m.dispose()});
       }
     });
-    Object.values(TC).forEach(t=>t.dispose());
     scene.environment?.dispose?.();
     if(ok)ren.dispose()
   }
