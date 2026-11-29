@@ -13,7 +13,7 @@ describe("Whisksmith homepage", () => {
 
   it("renders the intro experience as React and shows 2D fallback when WebGL is unavailable", async () => {
     const { container } = render(<Home />);
-    expect(screen.getByRole("heading", { name: /craft your drink persona/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /what’s in your cup\?/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Whisk Your Vibe" })).toBeInTheDocument();
     expect(screen.queryByTitle("Whiskmith drink persona")).not.toBeInTheDocument();
     await waitFor(() => {

@@ -18,8 +18,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "whiskmith · Craft your drink persona",
-  description: "Craft a layered drink persona through an animated 3D quiz.",
+  title: "whiskmith · What’s in your cup?",
+  description: "Ten quick questions, one layered drink made only for you.",
 };
 
 export const viewport: Viewport = {

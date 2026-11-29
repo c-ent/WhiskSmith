@@ -401,8 +401,8 @@ export default function Home() {
         aria-hidden={screen !== "intro"}
         inert={screen !== "intro"}
       >
-        <h1 ref={introHeadingRef} tabIndex={-1} aria-label="Craft your drink persona">
-          <Words text="Craft your drink persona" />
+        <h1 ref={introHeadingRef} tabIndex={-1} aria-label="What’s in your cup?">
+          <Words text="What’s in your cup?" />
         </h1>
         <p className="sub">Ten quick questions, one layered drink made only for you.</p>
         <button className="btn" onClick={begin}>Whisk Your Vibe</button>
