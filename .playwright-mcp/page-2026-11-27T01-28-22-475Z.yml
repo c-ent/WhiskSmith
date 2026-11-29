@@ -1,0 +1,677 @@
+- generic [ref=e1]:
+  - generic [aria-hidden] [ref=e2]:
+    - blockquote [aria-hidden] [ref=e3]:
+      - heading [level=2] [ref=e4]: Documentation Index
+      - paragraph [ref=e5]:
+        - text: "Fetch the complete documentation index at:"
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /docs/llms.txt
+          - text: /docs/llms.txt
+      - paragraph [ref=e7]: Use this file to discover all available pages before exploring further.
+    - generic [ref=e8]:
+      - link [ref=e717] [cursor=pointer]:
+        - /url: "#content-area"
+        - text: Skip to main content
+      - generic [ref=e11]:
+        - banner [ref=e12]:
+          - generic [ref=e15]:
+            - generic [ref=e18]:
+              - generic [ref=e19]:
+                - link [ref=e718] [cursor=pointer]:
+                  - /url: /docs/en/overview
+                  - generic [ref=e21]: Claude Code Docs home page
+                - button [ref=e720] [cursor=pointer]:
+                  - generic [ref=e25]: English
+              - generic [ref=e28]:
+                - button [ref=e721] [cursor=pointer]:
+                  - generic [ref=e30]: Search...
+                  - generic [ref=e34]: Ctrl K
+                - button [ref=e722] [cursor=pointer]:
+                  - generic [ref=e38]: Ask Assistant
+                  - generic [ref=e39]: Ctrl+I
+              - generic [ref=e40]:
+                - navigation [ref=e723]:
+                  - list [ref=e42]:
+                    - listitem [ref=e43]:
+                      - link [ref=e724] [cursor=pointer]:
+                        - /url: https://platform.claude.com/
+                        - generic [ref=e45]: Claude Developer Platform
+                    - listitem [ref=e46]:
+                      - link [ref=e725] [cursor=pointer]:
+                        - /url: https://claude.ai/code
+                        - generic [ref=e49]: Open Claude Code
+                - button [ref=e726] [cursor=pointer]
+            - generic [ref=e59]:
+              - button [ref=e727] [cursor=pointer]:
+                - generic [ref=e61]: Getting started
+              - button [ref=e728] [cursor=pointer]:
+                - generic [ref=e66]: Build with Claude Code
+              - button [ref=e729] [cursor=pointer]:
+                - generic [ref=e71]: Plugins
+              - button [ref=e730] [cursor=pointer]:
+                - generic [ref=e76]: Administration
+              - button [ref=e731] [cursor=pointer]:
+                - generic [ref=e81]: Configuration
+              - button [ref=e732] [cursor=pointer]:
+                - generic [ref=e86]: Reference
+              - button [ref=e733] [cursor=pointer]:
+                - generic [ref=e91]: Agent SDK
+              - link [ref=e734] [cursor=pointer]:
+                - /url: /docs/en/legal-and-compliance
+                - text: Resources
+        - generic [ref=e97]:
+          - navigation [ref=e735]:
+            - generic [ref=e101]:
+              - generic [ref=e102]:
+                - heading [level=3] [ref=e736]: Getting started
+                - list [ref=e105]:
+                  - listitem [ref=e106]:
+                    - link [ref=e737] [cursor=pointer]:
+                      - /url: /docs/en/overview
+                      - generic [ref=e108]: Overview
+                  - listitem [ref=e111]:
+                    - link [ref=e738] [cursor=pointer]:
+                      - /url: /docs/en/quickstart
+                      - generic [ref=e113]: Quickstart
+                  - listitem [ref=e116]:
+                    - link [ref=e739] [cursor=pointer]:
+                      - /url: /docs/en/changelog
+                      - generic [ref=e118]: Changelog
+              - generic [ref=e121]:
+                - heading [level=3] [ref=e740]: Core concepts
+                - list [ref=e124]:
+                  - listitem [ref=e125]:
+                    - link [ref=e741] [cursor=pointer]:
+                      - /url: /docs/en/how-claude-code-works
+                      - generic [ref=e127]: How Claude Code works
+                  - listitem [ref=e130]:
+                    - link [ref=e742] [cursor=pointer]:
+                      - /url: /docs/en/features-overview
+                      - generic [ref=e132]: Extend Claude Code
+                  - listitem [ref=e135]:
+                    - link [ref=e743] [cursor=pointer]:
+                      - /url: /docs/en/claude-directory
+                      - generic [ref=e137]: Explore the .claude directory
+                  - listitem [ref=e140]:
+                    - link [ref=e744] [cursor=pointer]:
+                      - /url: /docs/en/context-window
+                      - generic [ref=e142]: Explore the context window
+                  - listitem [ref=e145]:
+                    - link [ref=e745] [cursor=pointer]:
+                      - /url: /docs/en/prompt-caching
+                      - generic [ref=e147]: Prompt caching
+              - generic [ref=e150]:
+                - heading [level=3] [ref=e746]: Use Claude Code
+                - list [ref=e153]:
+                  - listitem [ref=e154]:
+                    - link [ref=e747] [cursor=pointer]:
+                      - /url: /docs/en/memory
+                      - generic [ref=e156]: Store instructions and memories
+                  - listitem [ref=e159]:
+                    - link [ref=e748] [cursor=pointer]:
+                      - /url: /docs/en/sessions
+                      - generic [ref=e161]: Manage sessions
+                  - listitem [ref=e164]:
+                    - link [ref=e749] [cursor=pointer]:
+                      - /url: /docs/en/common-workflows
+                      - generic [ref=e166]: Common workflows
+                  - listitem [ref=e169]:
+                    - link [ref=e750] [cursor=pointer]:
+                      - /url: /docs/en/prompt-library
+                      - generic [ref=e171]: Prompt library
+                  - listitem [ref=e174]:
+                    - link [ref=e751] [cursor=pointer]:
+                      - /url: /docs/en/best-practices
+                      - generic [ref=e176]: Best practices
+              - generic [ref=e179]:
+                - heading [level=3] [ref=e752]: Platforms and integrations
+                - list [ref=e182]:
+                  - listitem [ref=e183]:
+                    - link [ref=e753] [cursor=pointer]:
+                      - /url: /docs/en/platforms
+                      - generic [ref=e185]: Overview
+                  - listitem [ref=e188]:
+                    - link [ref=e754] [cursor=pointer]:
+                      - /url: /docs/en/remote-control
+                      - generic [ref=e190]: Remote Control
+                  - listitem [ref=e193]:
+                    - button [ref=e755] [cursor=pointer]:
+                      - generic [ref=e195]: Claude Code in the cloud
+                  - listitem [ref=e199]:
+                    - link [ref=e756] [cursor=pointer]:
+                      - /url: /docs/en/claude-projects
+                      - generic [ref=e201]: Projects
+                  - listitem [ref=e204]:
+                    - button [ref=e757] [cursor=pointer]:
+                      - generic [ref=e206]: Claude Code on desktop
+                  - listitem [ref=e210]:
+                    - link [ref=e758] [cursor=pointer]:
+                      - /url: /docs/en/mobile
+                      - generic [ref=e212]: Mobile
+                  - listitem [ref=e215]:
+                    - link [ref=e759] [cursor=pointer]:
+                      - /url: /docs/en/chrome
+                      - generic [ref=e217]: Chrome extension
+                  - listitem [ref=e220]:
+                    - link [ref=e760] [cursor=pointer]:
+                      - /url: /docs/en/computer-use
+                      - generic [ref=e222]: Computer use (preview)
+                  - listitem [ref=e225]:
+                    - link [ref=e761] [cursor=pointer]:
+                      - /url: /docs/en/vs-code
+                      - generic [ref=e227]: Visual Studio Code
+                  - listitem [ref=e230]:
+                    - link [ref=e762] [cursor=pointer]:
+                      - /url: /docs/en/jetbrains
+                      - generic [ref=e232]: JetBrains IDEs
+                  - listitem [ref=e235]:
+                    - link [ref=e763] [cursor=pointer]:
+                      - /url: /docs/en/slack
+                      - generic [ref=e237]: Claude Code in Slack
+                  - listitem [ref=e240]:
+                    - link [ref=e764] [cursor=pointer]:
+                      - /url: https://claude.com/docs/claude-tag
+                      - generic [ref=e242]: Claude Tag
+              - generic [ref=e248]:
+                - heading [level=3] [ref=e765]: Code review and pull requests
+                - list [ref=e251]:
+                  - listitem [ref=e252]:
+                    - link [ref=e766] [cursor=pointer]:
+                      - /url: /docs/en/claude-ship
+                      - generic [ref=e254]: Claude Ship
+                  - listitem [ref=e257]:
+                    - button [ref=e767] [cursor=pointer]:
+                      - generic [ref=e259]: Code Review
+                  - listitem [ref=e263]:
+                    - button [ref=e768] [cursor=pointer]:
+                      - generic [ref=e265]: PR Steward
+                  - listitem [ref=e269]:
+                    - button [ref=e769] [cursor=pointer]:
+                      - generic [ref=e271]: Claude Approvals
+                  - listitem [ref=e275]:
+                    - button [ref=e770] [cursor=pointer]:
+                      - generic [ref=e277]: /ship and /steward
+                  - listitem [ref=e281]:
+                    - button [ref=e771] [cursor=pointer]:
+                      - generic [ref=e283]: On-demand reviews
+                  - listitem [ref=e287]:
+                    - button [ref=e772] [cursor=pointer]:
+                      - generic [ref=e289]: Security scans
+                  - listitem [ref=e293]:
+                    - button [ref=e773] [cursor=pointer]:
+                      - generic [ref=e295]: Run Claude in your own CI
+                  - listitem [ref=e299]:
+                    - link [ref=e774] [cursor=pointer]:
+                      - /url: /docs/en/github-enterprise-server
+                      - generic [ref=e301]: GitHub Enterprise Server
+          - main [ref=e304]:
+            - generic [ref=e306]:
+              - generic [ref=e307]:
+                - generic [ref=e308]:
+                  - generic [ref=e309]: Getting started
+                  - generic [ref=e310]:
+                    - heading [level=1] [ref=e775]: Overview
+                    - generic [ref=e312]:
+                      - button [ref=e776] [cursor=pointer]:
+                        - generic [ref=e314]: Copy page
+                      - button [ref=e777] [cursor=pointer]
+                - paragraph [ref=e323]: Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your terminal, IDE, desktop app, and browser.
+              - generic [ref=e324]:
+                - generic [ref=e325]: Claude Code is an AI-powered coding assistant that helps you build features, fix bugs, and automate development tasks. It understands your entire codebase and can work across multiple files and tools to get things done.
+                - heading [level=2] [ref=e778]:
+                  - link [ref=e779] [cursor=pointer]:
+                    - /url: "#get-started"
+                  - generic [ref=e328] [cursor=pointer]: Get started
+                - generic [ref=e329]:
+                  - text: "Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop app, and the web. Choose one from the tabs below to get started. Most surfaces require a"
+                  - link [ref=e780] [cursor=pointer]:
+                    - /url: https://claude.com/pricing?utm_source=claude_code&utm_medium=docs&utm_content=overview_pricing
+                    - text: Claude subscription
+                  - text: or
+                  - link [ref=e781] [cursor=pointer]:
+                    - /url: https://platform.claude.com/
+                    - text: Anthropic Console
+                  - text: account. The Terminal CLI, VS Code, and JetBrains also support
+                  - link [ref=e782] [cursor=pointer]:
+                    - /url: /docs/en/third-party-integrations
+                    - text: third-party providers
+                  - text: .
+                - generic [ref=e333]:
+                  - tablist [ref=e334]:
+                    - tab [selected] [ref=e783] [cursor=pointer]:
+                      - generic [ref=e336]: Terminal
+                    - tab [ref=e784] [cursor=pointer]:
+                      - generic [ref=e338]: VS Code
+                    - tab [ref=e785] [cursor=pointer]:
+                      - generic [ref=e340]: Desktop app
+                    - tab [ref=e786] [cursor=pointer]:
+                      - generic [ref=e342]: Web
+                    - tab [ref=e787] [cursor=pointer]:
+                      - generic [ref=e344]: JetBrains
+                  - tabpanel [ref=e788]:
+                    - generic [ref=e347]: The full-featured CLI for working with Claude Code directly in your terminal. Edit files, run commands, and manage your entire project from the command line.
+                    - generic [ref=e348]:
+                      - text: To install Claude Code, open a terminal and run the command for your system. If you haven’t used a terminal before, the
+                      - link [ref=e789] [cursor=pointer]:
+                        - /url: /docs/en/terminal-guide
+                        - text: terminal guide
+                      - text: shows how to open one and paste the command.
+                    - generic [ref=e350]:
+                      - tablist [ref=e351]:
+                        - tab [selected] [ref=e790] [cursor=pointer]:
+                          - generic [ref=e353]: Native Install (Recommended)
+                        - tab [ref=e791] [cursor=pointer]:
+                          - generic [ref=e355]: Homebrew
+                        - tab [ref=e792] [cursor=pointer]:
+                          - generic [ref=e357]: WinGet
+                      - tabpanel [ref=e793]:
+                        - strong [ref=e361]: "macOS, Linux, WSL:"
+                        - generic [ref=e362]:
+                          - generic [ref=e363]:
+                            - button [ref=e794] [cursor=pointer]
+                            - generic [ref=e368]:
+                              - button [ref=e795] [cursor=pointer]
+                              - status [ref=e372]
+                            - button [ref=e796] [cursor=pointer]
+                          - code [ref=e380]:
+                            - generic [ref=e381]: curl -fsSL https://claude.ai/install.sh | bash
+                        - generic [ref=e382]:
+                          - text: On Windows, your prompt shows
+                          - code [ref=e383]: PS C:\
+                          - text: when you’re in PowerShell and
+                          - code [ref=e384]: C:\
+                          - text: without the
+                          - code [ref=e385]: PS
+                          - text: when you’re in CMD.
+                        - strong [ref=e387]: "Windows PowerShell:"
+                        - generic [ref=e388]:
+                          - generic [ref=e389]:
+                            - button [ref=e797] [cursor=pointer]
+                            - generic [ref=e394]:
+                              - button [ref=e798] [cursor=pointer]
+                              - status [ref=e398]
+                            - button [ref=e799] [cursor=pointer]
+                          - code [ref=e406]:
+                            - generic [ref=e407]: irm https://claude.ai/install.ps1 | iex
+                        - strong [ref=e409]: "Windows CMD:"
+                        - generic [ref=e410]:
+                          - generic [ref=e411]:
+                            - button [ref=e800] [cursor=pointer]
+                            - generic [ref=e416]:
+                              - button [ref=e801] [cursor=pointer]
+                              - status [ref=e420]
+                            - button [ref=e802] [cursor=pointer]
+                          - code [ref=e428]:
+                            - generic [ref=e429]: curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+                        - generic [ref=e430]:
+                          - text: The install command shows no progress while it downloads Claude Code. When the installer finishes, open a new terminal window and run
+                          - code [ref=e431]: claude --version
+                          - text: . A working installation prints a version number. If your shell says
+                          - code [ref=e432]: claude
+                          - text: "isn’t found or isn’t recognized, the install directory isn’t on your PATH yet: see"
+                          - link [ref=e803] [cursor=pointer]:
+                            - /url: /docs/en/troubleshoot-install#command-not-found-claude-after-installation
+                            - text: Fix your PATH
+                          - text: .
+                        - generic [ref=e434]:
+                          - text: If you see
+                          - code [ref=e435]: The token '&&' is not a valid statement separator
+                          - text: ", you’re in PowerShell, not CMD. If you see"
+                          - code [ref=e436]: "'irm' is not recognized as an internal or external command"
+                          - text: ", you’re in CMD, not PowerShell."
+                        - generic [ref=e437]:
+                          - text: If the install command fails with
+                          - code [ref=e438]: syntax error near unexpected token '<'
+                          - text: ", a"
+                          - code [ref=e439]: "403"
+                          - text: ", or any other error, see"
+                          - link [ref=e804] [cursor=pointer]:
+                            - /url: /docs/en/troubleshoot-install#find-your-error
+                            - text: Troubleshoot installation
+                          - text: to match the error to a fix and for alternative install methods.
+                        - generic [ref=e441]:
+                          - link [ref=e805] [cursor=pointer]:
+                            - /url: https://git-scm.com/downloads/win
+                            - text: Git for Windows
+                          - text: is recommended on native Windows so Claude Code can use the Bash tool. If Git for Windows is not installed, Claude Code uses PowerShell as the shell tool instead. WSL setups do not need Git for Windows.
+                        - note [ref=e806]:
+                          - generic [ref=e447]: Native installations automatically update in the background to keep you on the latest version.
+                    - generic [ref=e449]:
+                      - text: You can also install with
+                      - link [ref=e807] [cursor=pointer]:
+                        - /url: /docs/en/setup#install-with-linux-package-managers
+                        - text: apt, dnf, or apk
+                      - text: on Debian, Fedora, RHEL, and Alpine.
+                    - generic [ref=e451]:
+                      - text: Then start Claude Code in any project. Replace
+                      - code [ref=e452]: your-project
+                      - text: "with the path to a project directory on your machine:"
+                    - generic [ref=e453]:
+                      - generic [ref=e454]:
+                        - button [ref=e808] [cursor=pointer]
+                        - generic [ref=e459]:
+                          - button [ref=e809] [cursor=pointer]
+                          - status [ref=e463]
+                        - button [ref=e810] [cursor=pointer]
+                      - code [ref=e471]:
+                        - generic [ref=e472]: cd your-project
+                        - generic [ref=e473]: claude
+                    - generic [ref=e474]:
+                      - text: Claude Code prompts you to log in on first use. If you’ve set the
+                      - code [ref=e475]: ANTHROPIC_API_KEY
+                      - text: environment variable and you approve the key when Claude Code asks whether to use it, Claude Code skips the login prompt.
+                      - link [ref=e811] [cursor=pointer]:
+                        - /url: /docs/en/quickstart
+                        - text: Continue with the Quickstart →
+                    - note [ref=e812]:
+                      - generic [ref=e482]:
+                        - text: See
+                        - link [ref=e813] [cursor=pointer]:
+                          - /url: /docs/en/setup
+                          - text: advanced setup
+                        - text: for installation options, manual updates, or uninstallation instructions. Visit
+                        - link [ref=e814] [cursor=pointer]:
+                          - /url: /docs/en/troubleshoot-install
+                          - text: installation troubleshooting
+                        - text: if you hit issues.
+                - heading [level=2] [ref=e815]:
+                  - link [ref=e816] [cursor=pointer]:
+                    - /url: "#what-you-can-do"
+                  - generic [ref=e487] [cursor=pointer]: What you can do
+                - generic [ref=e488]: "Here are some of the ways you can use Claude Code:"
+                - generic [ref=e489]:
+                  - group [ref=e490]:
+                    - paragraph [ref=e498] [cursor=pointer]: Automate the work you keep putting off
+                  - group [ref=e499]:
+                    - paragraph [ref=e507] [cursor=pointer]: Build features and fix bugs
+                  - group [ref=e508]:
+                    - paragraph [ref=e516] [cursor=pointer]: Create commits and pull requests
+                  - group [ref=e517]:
+                    - paragraph [ref=e525] [cursor=pointer]: Connect your tools with MCP
+                  - group [ref=e526]:
+                    - paragraph [ref=e534] [cursor=pointer]: Customize with instructions, skills, and hooks
+                  - group [ref=e535]:
+                    - paragraph [ref=e543] [cursor=pointer]: Run agents in parallel and build custom agents
+                  - group [ref=e544]:
+                    - paragraph [ref=e552] [cursor=pointer]: Pipe, script, and automate with the CLI
+                  - group [ref=e553]:
+                    - paragraph [ref=e561] [cursor=pointer]: Schedule recurring tasks
+                  - group [ref=e562]:
+                    - paragraph [ref=e570] [cursor=pointer]: Work from anywhere
+                - heading [level=2] [ref=e826]:
+                  - link [ref=e827] [cursor=pointer]:
+                    - /url: "#use-claude-code-everywhere"
+                  - generic [ref=e573] [cursor=pointer]: Use Claude Code everywhere
+                - generic [ref=e574]:
+                  - text: Each
+                  - link [ref=e828] [cursor=pointer]:
+                    - /url: /docs/en/glossary#surface
+                    - text: surface
+                  - text: connects to the same underlying Claude Code engine, so your repo’s CLAUDE.md files, settings, and MCP servers work across all of them.
+                - generic [ref=e576]:
+                  - text: Beyond the
+                  - link [ref=e829] [cursor=pointer]:
+                    - /url: /docs/en/quickstart
+                    - text: Terminal
+                  - text: ","
+                  - link [ref=e830] [cursor=pointer]:
+                    - /url: /docs/en/vs-code
+                    - text: VS Code
+                  - text: ","
+                  - link [ref=e831] [cursor=pointer]:
+                    - /url: /docs/en/jetbrains
+                    - text: JetBrains
+                  - text: ","
+                  - link [ref=e832] [cursor=pointer]:
+                    - /url: /docs/en/desktop
+                    - text: Desktop
+                  - text: ", and"
+                  - link [ref=e833] [cursor=pointer]:
+                    - /url: /docs/en/claude-code-on-the-web
+                    - text: Web
+                  - text: "surfaces above, Claude Code integrates with CI/CD, chat, and browser workflows:"
+                - region [ref=e834]:
+                  - table [ref=e584]:
+                    - rowgroup [ref=e585]:
+                      - row [ref=e835]:
+                        - columnheader [ref=e836]: What I want to do
+                        - columnheader [ref=e837]: Best option
+                    - rowgroup [ref=e589]:
+                      - row [ref=e838]:
+                        - cell [ref=e839]: Continue a local session from my phone or another device
+                        - cell [ref=e840]:
+                          - link [ref=e841] [cursor=pointer]:
+                            - /url: /docs/en/remote-control
+                            - text: Remote Control
+                      - row [ref=e842]:
+                        - cell [ref=e843]: Push events from Telegram, Discord, iMessage, or my own webhooks into a session
+                        - cell [ref=e844]:
+                          - link [ref=e845] [cursor=pointer]:
+                            - /url: /docs/en/channels
+                            - text: Channels
+                      - row [ref=e846]:
+                        - cell [ref=e847]: Start a task locally, continue on mobile
+                        - cell [ref=e848]:
+                          - link [ref=e849] [cursor=pointer]:
+                            - /url: /docs/en/claude-code-on-the-web#from-terminal-to-cloud
+                            - code [ref=e602]: claude --cloud
+                          - text: ", then the"
+                          - link [ref=e850] [cursor=pointer]:
+                            - /url: /docs/en/mobile
+                            - text: Claude mobile app
+                      - row [ref=e851]:
+                        - cell [ref=e852]: Run Claude on a recurring schedule
+                        - cell [ref=e853]:
+                          - link [ref=e854] [cursor=pointer]:
+                            - /url: /docs/en/routines
+                            - text: Cloud scheduled tasks
+                          - text: or
+                          - link [ref=e855] [cursor=pointer]:
+                            - /url: /docs/en/desktop-scheduled-tasks
+                            - text: Desktop scheduled tasks
+                      - row [ref=e856]:
+                        - cell [ref=e857]: Automate PR reviews and issue triage
+                        - cell [ref=e858]:
+                          - link [ref=e859] [cursor=pointer]:
+                            - /url: /docs/en/github-actions
+                            - text: GitHub Actions
+                          - text: or
+                          - link [ref=e860] [cursor=pointer]:
+                            - /url: /docs/en/gitlab-ci-cd
+                            - text: GitLab CI/CD
+                      - row [ref=e861]:
+                        - cell [ref=e862]: Get automatic code review on every PR
+                        - cell [ref=e863]:
+                          - link [ref=e864] [cursor=pointer]:
+                            - /url: /docs/en/code-review
+                            - text: GitHub Code Review
+                      - row [ref=e865]:
+                        - cell [ref=e866]: Route bug reports from Slack to pull requests
+                        - cell [ref=e867]:
+                          - link [ref=e868] [cursor=pointer]:
+                            - /url: https://claude.com/docs/claude-tag/overview
+                            - text: Claude Tag
+                          - text: ", on Team and Enterprise plans"
+                      - row [ref=e869]:
+                        - cell [ref=e870]: Debug live web applications
+                        - cell [ref=e871]:
+                          - link [ref=e872] [cursor=pointer]:
+                            - /url: /docs/en/chrome
+                            - text: Chrome
+                      - row [ref=e873]:
+                        - cell [ref=e874]: Build custom agents for your own workflows
+                        - cell [ref=e875]:
+                          - link [ref=e876] [cursor=pointer]:
+                            - /url: /docs/en/agent-sdk/overview
+                            - text: Agent SDK
+                - heading [level=2] [ref=e877]:
+                  - link [ref=e878] [cursor=pointer]:
+                    - /url: "#next-steps"
+                  - generic [ref=e632] [cursor=pointer]: Next steps
+                - generic [ref=e633]: Once you’ve installed Claude Code, these guides help you go deeper.
+                - list [ref=e634]:
+                  - listitem [ref=e635]:
+                    - link [ref=e879] [cursor=pointer]:
+                      - /url: /docs/en/quickstart
+                      - text: Quickstart
+                    - text: ": walk through your first real task, from exploring a codebase to committing a fix"
+                  - listitem [ref=e637]:
+                    - link [ref=e880] [cursor=pointer]:
+                      - /url: /docs/en/memory
+                      - text: Store instructions and memories
+                    - text: ": give Claude persistent instructions with CLAUDE.md files and auto memory"
+                  - listitem [ref=e639]:
+                    - link [ref=e881] [cursor=pointer]:
+                      - /url: /docs/en/common-workflows
+                      - text: Common workflows
+                    - text: and
+                    - link [ref=e882] [cursor=pointer]:
+                      - /url: /docs/en/best-practices
+                      - text: best practices
+                    - text: ": patterns for getting the most out of Claude Code"
+                  - listitem [ref=e642]:
+                    - link [ref=e883] [cursor=pointer]:
+                      - /url: https://academy.claude.com/
+                      - text: Claude Academy
+                    - text: ": free self-paced courses, including"
+                    - link [ref=e884] [cursor=pointer]:
+                      - /url: https://academy.claude.com/courses/claude-code-101
+                      - text: Claude Code 101
+                    - text: and
+                    - link [ref=e885] [cursor=pointer]:
+                      - /url: https://academy.claude.com/courses/claude-code-in-action
+                      - text: Claude Code in Action
+                  - listitem [ref=e646]:
+                    - link [ref=e886] [cursor=pointer]:
+                      - /url: https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code
+                      - text: A harness for every task
+                    - text: ": how the Claude Code team uses"
+                    - link [ref=e887] [cursor=pointer]:
+                      - /url: /docs/en/workflows
+                      - text: dynamic workflows
+                    - text: to orchestrate many subagents at once
+                  - listitem [ref=e649]:
+                    - link [ref=e888] [cursor=pointer]:
+                      - /url: /docs/en/settings
+                      - text: Settings
+                    - text: ": customize Claude Code for your workflow"
+                  - listitem [ref=e651]:
+                    - link [ref=e889] [cursor=pointer]:
+                      - /url: /docs/en/troubleshooting
+                      - text: Troubleshooting
+                    - text: ": solutions for common issues"
+                  - listitem [ref=e653]:
+                    - link [ref=e890] [cursor=pointer]:
+                      - /url: https://code.claude.com/
+                      - text: code.claude.com
+                    - text: ": demos, pricing, and product details"
+              - navigation [ref=e891]:
+                - link [ref=e892] [cursor=pointer]:
+                  - /url: /docs/en/quickstart
+                  - generic [ref=e657]: Quickstart
+              - generic [ref=e661]:
+                - textbox [ref=e893]:
+                  - /placeholder: Ask a question
+                - button [disabled] [ref=e894]
+        - contentinfo [ref=e666]:
+          - generic [ref=e668]:
+            - generic [ref=e669]:
+              - link [ref=e895] [cursor=pointer]:
+                - /url: /docs/en/overview
+                - generic [ref=e671]: Claude Code Docs home page
+              - generic [ref=e673]:
+                - link [ref=e897] [cursor=pointer]:
+                  - /url: https://x.com/AnthropicAI
+                  - generic [ref=e675]: x
+                - link [ref=e898] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/company/anthropicresearch
+                  - generic [ref=e678]: linkedin
+            - generic [ref=e680]:
+              - generic [ref=e682]:
+                - paragraph [ref=e683]: Company
+                - link [ref=e899] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/company
+                  - text: Anthropic
+                - link [ref=e900] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/careers
+                  - text: Careers
+                - link [ref=e901] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/economic-futures
+                  - text: Economic Futures
+                - link [ref=e902] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/research
+                  - text: Research
+                - link [ref=e903] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/news
+                  - text: News
+                - link [ref=e904] [cursor=pointer]:
+                  - /url: https://trust.anthropic.com/
+                  - text: Trust center
+                - link [ref=e905] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/transparency
+                  - text: Transparency
+              - generic [ref=e692]:
+                - paragraph [ref=e693]: Help and security
+                - link [ref=e906] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/supported-countries
+                  - text: Availability
+                - link [ref=e907] [cursor=pointer]:
+                  - /url: https://status.anthropic.com/
+                  - text: Status
+                - link [ref=e908] [cursor=pointer]:
+                  - /url: https://support.claude.com/
+                  - text: Support center
+              - generic [ref=e698]:
+                - paragraph [ref=e699]: Learn
+                - link [ref=e909] [cursor=pointer]:
+                  - /url: https://academy.claude.com/
+                  - text: Courses
+                - link [ref=e910] [cursor=pointer]:
+                  - /url: https://claude.com/partners/mcp
+                  - text: MCP connectors
+                - link [ref=e911] [cursor=pointer]:
+                  - /url: https://www.claude.com/customers
+                  - text: Customer stories
+                - link [ref=e912] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/engineering
+                  - text: Engineering blog
+                - link [ref=e913] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/events
+                  - text: Events
+                - link [ref=e914] [cursor=pointer]:
+                  - /url: https://claude.com/partners/powered-by-claude
+                  - text: Powered by Claude
+                - link [ref=e915] [cursor=pointer]:
+                  - /url: https://claude.com/partners/services
+                  - text: Service partners
+                - link [ref=e916] [cursor=pointer]:
+                  - /url: https://claude.com/programs/startups
+                  - text: Startups program
+              - generic [ref=e709]:
+                - paragraph [ref=e710]: Terms and policies
+                - link [ref=e917] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/legal/privacy
+                  - text: Privacy choices
+                - link [ref=e918] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/legal/privacy
+                  - text: Privacy policy
+                - link [ref=e919] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/responsible-disclosure-policy
+                  - text: Disclosure policy
+                - link [ref=e920] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/legal/aup
+                  - text: Usage policy
+                - link [ref=e921] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/legal/commercial-terms
+                  - text: Commercial terms
+                - link [ref=e922] [cursor=pointer]:
+                  - /url: https://www.anthropic.com/legal/consumer-terms
+                  - text: Consumer terms
+  - dialog "Search or ask a question..." [ref=e926]:
+    - generic [ref=e928]:
+      - combobox "Search or ask a question..." [expanded] [active] [ref=e931]
+      - button "Ask Assistant" [ref=e932] [cursor=pointer]
+    - listbox [ref=e939]
+    - status [ref=e940]
+    - textbox [aria-hidden] [ref=e941]
+    - paragraph [ref=e942]: Use the up and down arrow keys to select a result, Enter to open it, and Escape to close search.

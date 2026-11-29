@@ -1,0 +1,562 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design Tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surface & ink palette */
+  --bg: #1e1715;
+  --bg-two: #352822;
+  --scrim: rgba(23, 17, 15, 0.94);
+  --scrim-mid: rgba(23, 17, 15, 0.72);
+  --cream: #f5ecdc;
+  --cream-hover: #fff8e6;
+  --ink: #241b17;
+  --mute: #cfc2b2;
+  --accent: #e8b86d;
+  --track: rgba(255, 255, 255, 0.14);
+  --chip-bg: rgba(245, 236, 220, 0.08);
+  --chip-border: rgba(243, 234, 214, 0.36);
+
+  /* Typography */
+  --serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+
+  /* Radii & elevation */
+  --radius-pill: 999px;
+  --radius-track: 4px;
+  --shadow-btn: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-btn-hover: 0 14px 30px rgba(0, 0, 0, 0.38);
+  --shadow-picked: 0 10px 26px rgba(232, 184, 109, 0.26);
+  --shadow-text: 0 2px 12px rgba(0, 0, 0, 0.55);
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 1.45, 0.4, 1);
+}
+
+/* ==========================================================================
+   Base & Browser Surfaces
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Backdrop & 3D Canvas
+   ========================================================================== */
+
+.experience-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(
+    120% 90% at var(--mx, 50%) var(--my, 30%),
+    var(--bg-two),
+    var(--bg) 65%
+  );
+}
+
+.blob {
+  position: fixed;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.b1 {
+  background: #c87d4b;
+  left: -12vmax;
+  top: -10vmax;
+}
+
+.b2 {
+  background: #b86b9e;
+  right: -16vmax;
+  bottom: -18vmax;
+  opacity: 0.18;
+  animation-delay: -7s;
+}
+
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.logo {
+  position: fixed;
+  z-index: 5;
+  left: clamp(20px, 4vw, 48px);
+  top: calc(22px + env(safe-area-inset-top, 0px));
+  font: 600 26px/1 var(--serif);
+  letter-spacing: -0.01em;
+  text-shadow: var(--shadow-text);
+  user-select: none;
+}
+
+/* ==========================================================================
+   Screens & Layout
+   ========================================================================== */
+
+.scr {
+  position: fixed;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 236, 220, 0.25) transparent;
+  padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s var(--ease-expo), visibility 0.5s;
+}
+
+.scr.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scr.on > * {
+  pointer-events: auto;
+}
+
+.scr::before {
+  content: "";
+  position: absolute;
+  inset: -110px 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    var(--scrim) 0%,
+    var(--scrim-mid) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.w {
+  width: min(440px, 100%);
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+h1,
+h2,
+.sub,
+.chip {
+  text-shadow: var(--shadow-text);
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font: 400 clamp(40px, 7vw, 76px) / 1 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 14px 0 16px;
+  font: 400 clamp(24px, 4vw, 30px) / 1.15 var(--serif);
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotate(4deg);
+  animation: word-reveal 0.8s var(--ease-expo) forwards;
+}
+
+.sub {
+  max-width: 36ch;
+  margin: 0 auto 22px;
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#res h1 {
+  margin-bottom: 12px;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+#res .sub {
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   Primary & Ghost Buttons
+   ========================================================================== */
+
+.btn {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 16px 34px;
+  min-height: 52px;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  font: 600 16px/1.2 var(--sans);
+  transition:
+    transform 0.25s var(--ease-expo),
+    box-shadow 0.25s var(--ease-expo),
+    background-color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.025);
+  background: var(--cream-hover);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn.ghost {
+  border: 1.5px solid var(--cream);
+  background: transparent;
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: rgba(245, 236, 220, 0.1);
+  box-shadow: none;
+}
+
+.btn:focus-visible,
+.opt:focus-visible,
+#back:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Quiz Controls & Progress
+   ========================================================================== */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--mute);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#back {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 6px 10px;
+  margin: -6px -10px;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  font: 600 14px/1.2 var(--sans);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#back:hover:not(:disabled) {
+  color: var(--accent);
+  background: rgba(245, 236, 220, 0.08);
+}
+
+#back:disabled {
+  visibility: hidden;
+}
+
+.bar {
+  height: 4px;
+  margin: 12px 0 4px;
+  overflow: hidden;
+  border-radius: var(--radius-track);
+  background: var(--track);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-track);
+  background: linear-gradient(90deg, var(--accent), var(--cream));
+  transition: width 0.7s var(--ease-expo);
+}
+
+#opts {
+  display: grid;
+  gap: 10px;
+}
+
+.opt {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 15px 22px;
+  min-height: 48px;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  opacity: 0;
+  transform: translateX(-24px);
+  font: 600 15px/1.35 var(--sans);
+  animation: option-in 0.5s var(--ease-expo) forwards;
+  transition:
+    transform 0.2s var(--ease-expo),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.opt:hover:not(:disabled) {
+  transform: translateX(6px) scale(1.015);
+  background: var(--cream-hover);
+}
+
+.opt:active:not(:disabled) {
+  transform: translateX(3px) scale(0.99);
+}
+
+.opt:disabled {
+  cursor: default;
+}
+
+.opt.pk {
+  background: var(--accent);
+  box-shadow: var(--shadow-picked);
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Ingredient Chips & Result Actions
+   ========================================================================== */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  margin-top: 14px;
+}
+
+.chip {
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  background: var(--chip-bg);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  line-height: 1.2;
+  animation: chip-pop 0.5s var(--ease-spring) both;
+}
+
+#res .chips {
+  margin: 0 0 18px;
+  max-width: 520px;
+}
+
+.acts {
+  display: grid;
+  width: min(440px, 100%);
+  gap: 10px;
+}
+
+.copy-fallback {
+  width: min(440px, 100%);
+  margin-top: 10px;
+  text-align: left;
+}
+
+.copy-fallback-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.copy-fallback-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--chip-border);
+  border-radius: 12px;
+  background: rgba(23, 17, 15, 0.75);
+  color: var(--cream);
+  font: 400 13px/1.45 var(--sans);
+  resize: none;
+}
+
+.copy-fallback-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2D WebGL Fallback Drink
+   ========================================================================== */
+
+.fallback-drink {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  top: clamp(64px, 10vh, 110px);
+  transform: translateX(-50%);
+  width: clamp(140px, 28vw, 210px);
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .scr {
+    padding: 0 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .opt {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    min-height: 48px;
+  }
+}
+
+@media (max-height: 700px) {
+  .scr {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  h2 {
+    margin: 10px 0 12px;
+  }
+
+  #opts {
+    gap: 8px;
+  }
+
+  .opt {
+    padding: 12px 18px;
+    min-height: 44px;
+  }
+
+  .chips {
+    margin-top: 10px;
+  }
+}
+
+/* ==========================================================================
+   Keyframes & Reduced Motion
+   ========================================================================== */
+
+@keyframes drift {
+  to {
+    transform: translate(8vmax, 6vmax) scale(1.2);
+  }
+}
+
+@keyframes word-reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes option-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes chip-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01s !important;
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "title": "Design System: Whisksmith",
+  "extensions": {
+    "colorMeta": {
+      "moss-stage": {
+        "role": "primary",
+        "displayName": "Deep Moss Stage",
+        "canonical": "#233420",
+        "tonalRamp": ["#0d160c", "#142313", "#1b2b18", "#233420", "#34492d", "#4d6542", "#718565", "#aab99b"]
+      },
+      "moss-stage-light": {
+        "role": "primary",
+        "displayName": "Moss Stage Light",
+        "canonical": "#3b4f33",
+        "tonalRamp": ["#11170f", "#1c2818", "#293821", "#3b4f33", "#53694a", "#6e8464", "#94a889", "#c2cdbb"]
+      },
+      "warm-cream": {
+        "role": "neutral",
+        "displayName": "Warm Cream",
+        "canonical": "#f3ead6",
+        "tonalRamp": ["#3b3426", "#655a45", "#94866b", "#bfb398", "#d9ceb5", "#f3ead6", "#f8f3e9", "#fdfbf7"]
+      },
+      "deep-ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#22301d",
+        "tonalRamp": ["#0b1009", "#121b0f", "#1a2616", "#22301d", "#3a4a34", "#5d6d57", "#87947f", "#c1c8be"]
+      },
+      "sage-muted": {
+        "role": "neutral",
+        "displayName": "Sage Muted",
+        "canonical": "#c4cfae",
+        "tonalRamp": ["#283021", "#4a5640", "#6d7a60", "#929f83", "#aeb99a", "#c4cfae", "#dce3ce", "#f1f4eb"]
+      },
+      "matcha-accent": {
+        "role": "secondary",
+        "displayName": "Matcha Accent",
+        "canonical": "#b7e08a",
+        "tonalRamp": ["#26331b", "#455b2d", "#668840", "#88b15c", "#a3cb73", "#b7e08a", "#d5edbb", "#f0f8e8"]
+      },
+      "matcha-field": {
+        "role": "secondary",
+        "displayName": "Matcha Field",
+        "canonical": "#6f9c4a",
+        "tonalRamp": ["#172411", "#29401b", "#3f5f29", "#557b38", "#6f9c4a", "#8fb36e", "#b4cc9d", "#e1ead8"]
+      },
+      "berry-field": {
+        "role": "tertiary",
+        "displayName": "Berry Field",
+        "canonical": "#d86a86",
+        "tonalRamp": ["#35151f", "#612536", "#8c3d52", "#b65369", "#d86a86", "#e48fa3", "#efb8c5", "#fae1e6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Fraunces Display", "purpose": "Intro headlines, persona names, quiz prompts, and the wordmark." },
+      "body": { "displayName": "Manrope Body", "purpose": "Supporting copy, controls, progress metadata, and ingredient labels." }
+    },
+    "shadows": [
+      { "name": "action-lift", "value": "0 8px 24px #0004", "purpose": "Resting depth under cream action buttons." },
+      { "name": "action-hover-lift", "value": "0 14px 30px #0006", "purpose": "Elevated hover state for action buttons." },
+      { "name": "scene-text-support", "value": "0 2px 12px #0008", "purpose": "Legibility over the moss stage." }
+    ],
+    "motion": [
+      { "name": "ease-authored", "value": "cubic-bezier(.2, .9, .2, 1)", "purpose": "Lift, reveal, option entrance, and progress transitions." },
+      { "name": "reduced-motion", "value": "0.01s", "purpose": "Collapse animation and transition duration when the user requests reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-composition", "value": "0.8 aspect ratio", "purpose": "Three.js camera and card scale switch for narrow viewports." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "primary-button",
+      "description": "Cream pill action for starting, saving, or advancing the experience.",
+      "html": "<button class=\"ds-btn-primary\">Whisk Your Vibe</button>",
+      "css": ".ds-btn-primary { background: #f3ead6; color: #22301d; border: 0; border-radius: 999px; padding: 16px 34px; font: 600 16px Manrope, system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 24px #0004; transition: transform .25s cubic-bezier(.2,.9,.2,1), box-shadow .25s; } .ds-btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 30px #0006; } .ds-btn-primary:focus-visible { outline: 3px solid #b7e08a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "ghost-button",
+      "description": "Outlined pill action for the secondary retake path.",
+      "html": "<button class=\"ds-btn-ghost\">Retake quiz</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #f3ead6; border: 1.5px solid #f3ead6; border-radius: 999px; padding: 16px 34px; font: 600 16px Manrope, system-ui, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { transform: translateY(-3px) scale(1.03); } .ds-btn-ghost:focus-visible { outline: 3px solid #b7e08a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiz Option",
+      "kind": "button",
+      "refersTo": "quiz-option",
+      "description": "Full-width pill choice used for each quiz question.",
+      "html": "<button class=\"ds-quiz-option\">A slow, quiet sip</button>",
+      "css": ".ds-quiz-option { display: block; width: 100%; background: #f3ead6; color: #22301d; border: 0; border-radius: 999px; padding: 16px 22px; text-align: left; font: 600 15px Manrope, system-ui, sans-serif; cursor: pointer; transition: transform .2s, background .2s; } .ds-quiz-option:hover { transform: translateX(6px) scale(1.015); background: #fff8e6; } .ds-quiz-option:focus-visible { outline: 3px solid #b7e08a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ingredient Chip",
+      "kind": "chip",
+      "refersTo": "ingredient-chip",
+      "description": "Translucent outlined pill naming an ingredient selected in the quiz.",
+      "html": "<span class=\"ds-chip\">Ceremonial Matcha</span>",
+      "css": ".ds-chip { display: inline-block; color: #f3ead6; border: 1px solid #f3ead688; border-radius: 999px; padding: 6px 14px; font: 400 13px Manrope, system-ui, sans-serif; text-shadow: 0 2px 12px #0008; }"
+    },
+    {
+      "name": "Progress Track",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "Capsule track showing progress through the seven questions.",
+      "html": "<div class=\"ds-progress\"><i></i></div>",
+      "css": ".ds-progress { height: 4px; overflow: hidden; border-radius: 4px; background: #ffffff1f; } .ds-progress i { display: block; width: 57%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #b7e08a, #f3ead6); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Moss-Garden Ritual",
+    "overview": "Whisksmith turns a short personality quiz into a small, atmospheric ritual. A deep moss-green stage holds the procedural drink as the visual anchor, while warm cream controls and a lowercase serif wordmark make the experience feel tactile, calm, and slightly whimsical. The drink is not a background illustration: it responds to answers through layered liquid, foam, garnish, ice, particles, and motion.\n\nThe interface keeps the UI light and legible against the immersive stage. Display copy speaks in a warm editorial serif; actions and quiz choices use a practical rounded sans. Floating ingredient cards, soft color fields, fly-in arcs, splash particles, and result confetti provide authored moments without turning the quiz into a dense application shell.",
+    "keyCharacteristics": [
+      "Deep moss stage with warm cream foreground controls.",
+      "Procedural drink scene as the primary visual anchor.",
+      "Serif display voice paired with Manrope utility text.",
+      "Pill-shaped, tactile actions and quiz choices.",
+      "Motion responds to answers and respects reduced-motion settings."
+    ],
+    "rules": [
+      { "name": "The Moss-First Rule", "body": "The stage owns the canvas; cream and matcha accents should remain readable accents rather than flattening the moss atmosphere.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Use Fraunces for authored statements and Manrope for actions, metadata, and utility text; do not reverse their roles.", "section": "typography" },
+      { "name": "The Scene-Does-the-Lifting Rule", "body": "Do not introduce generic floating cards or hard-edged panels when the drink scene, gradient veil, and control shadows already establish depth.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the moss stage visible as the dominant field behind the interface.",
+      "Do use Fraunces for display copy and Manrope for controls and utility text.",
+      "Do preserve the full-screen, bottom-anchored composition and 440px content cap.",
+      "Do use soft blurred depth and scene lighting instead of hard offset shadows.",
+      "Do keep keyboard focus visible with a matcha outline and honor reduced motion.",
+      "Do let the procedural drink remain the visual hero."
+    ],
+    "donts": [
+      "Don't introduce shop controls, prices, cart actions, locations, accounts, or dashboard patterns.",
+      "Don't replace the procedural Three.js scene with a PNG compositing stack.",
+      "Don't turn the content column into a generic card or glass panel.",
+      "Don't use the berry atmospheric field as a primary button or status color.",
+      "Don't substitute a system display face for the approved Fraunces wordmark and display voice."
+    ]
+  }
+}

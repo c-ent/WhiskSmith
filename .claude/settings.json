@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(pnpm build; if \\($LASTEXITCODE -ne 0\\) { exit $LASTEXITCODE }; pnpm typecheck; if \\($LASTEXITCODE -ne 0\\) { exit $LASTEXITCODE }; pnpm test; exit $LASTEXITCODE)",
+      "PowerShell(pnpm --version)",
+      "PowerShell(pnpm add three)",
+      "PowerShell(pnpm add -D @types/three)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm vitest *)",
+      "PowerShell(pnpm vitest run src/components/DrinkCanvas.test.tsx src/components/DrinkCanvas.webgl.test.tsx)",
+      "Bash(pnpm eslint *)"
+    ]
+  }
+}
