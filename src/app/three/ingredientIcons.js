@@ -2,11 +2,11 @@
  * Procedural 2D canvas illustrations for every Whisksmith ingredient icon.
  * Renders onto a translucent dark-glass medallion texture (no OS emoji fallback).
  */
-export function createIngredientTexture(THREE, symbol) {
+export function createIngredientTexture(THREE, symbol, size = 512) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 512;
+  canvas.width = canvas.height = size;
   const x = canvas.getContext('2d');
-  x.scale(2, 2); // 256x256 logical coordinate space
+  x.scale(size / 256, size / 256); // 256x256 logical coordinate space
 
   let seed = 137;
   const rnd = () => {

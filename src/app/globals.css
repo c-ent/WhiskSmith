@@ -106,26 +106,35 @@ button {
 
 .blob {
   position: fixed;
-  width: 46vmax;
-  height: 46vmax;
+  width: 56vmax;
+  height: 56vmax;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.28;
+  opacity: 0.3;
   pointer-events: none;
+  will-change: transform;
   animation: drift 18s ease-in-out infinite alternate;
 }
 
 .b1 {
-  background: #c87d4b;
-  left: -12vmax;
-  top: -10vmax;
+  background: radial-gradient(
+    circle,
+    rgba(200, 125, 75, 0.72) 0%,
+    rgba(200, 125, 75, 0.22) 42%,
+    transparent 72%
+  );
+  left: -16vmax;
+  top: -14vmax;
 }
 
 .b2 {
-  background: #b86b9e;
-  right: -16vmax;
-  bottom: -18vmax;
-  opacity: 0.18;
+  background: radial-gradient(
+    circle,
+    rgba(184, 107, 158, 0.52) 0%,
+    rgba(184, 107, 158, 0.16) 42%,
+    transparent 72%
+  );
+  right: -20vmax;
+  bottom: -22vmax;
   animation-delay: -7s;
 }
 
@@ -414,11 +423,17 @@ h2 {
   border: 1px solid var(--chip-border);
   border-radius: var(--radius-pill);
   padding: 6px 14px;
-  background: var(--chip-bg);
-  backdrop-filter: blur(8px);
+  background: rgba(30, 23, 21, 0.68);
   font-size: 13px;
   line-height: 1.2;
   animation: chip-pop 0.5s var(--ease-spring) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip {
+    background: var(--chip-bg);
+    backdrop-filter: blur(8px);
+  }
 }
 
 #res .chips {
@@ -481,14 +496,44 @@ h2 {
    Responsive Adjustments
    ========================================================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .scr {
-    padding: 0 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    padding: 24px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #quiz h2 {
+    margin: 10px 0 12px;
+  }
+
+  #opts {
+    gap: 8px;
   }
 
   .opt {
-    padding: 13px 18px;
+    padding: 12px 18px;
+    min-height: 44px;
     font-size: 14px;
+  }
+
+  #quiz .chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 10px;
+    padding-inline: 2px;
+  }
+
+  #quiz .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  #quiz .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 5px 12px;
+    font-size: 12px;
   }
 
   .btn {

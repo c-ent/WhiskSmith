@@ -1,28 +1,48 @@
 # Conventions
 
-Read this when unsure how something is done here. Only rules that the linter, formatter and compiler do not enforce. A rule that a tool can enforce belongs in that tool's config, not here. Rules every session needs are in `AGENTS.md`.
+Read this when unsure how something is done here. Only rules that the linter, formatter, and compiler do not enforce belong here; rules every session needs are in `AGENTS.md`.
 
-## Assets and layering
+## Scene and rendering
 
-- Asset filenames use lowercase snake_case with a slot prefix: `base_matcha.png`, `swirl_berry.png`, `filler_ice_cubes.png`, `topping_matcha_cream.png`, `garnish_strawberry.png`.
-- Never place raw image paths (`"/assets/..."`) in components; always look up paths through `src/data/ingredients.ts`.
-- Decide layout from container/viewport width, not user-agent sniffing.
+- Keep the procedural Three.js scene (`src/app/three/createScene.js`) and React UI (`src/app/page.tsx`) decoupled through the imperative API returned by `createScene(canvas, options)`.
+- Always dispose Three.js renderer, geometries, and materials on unmount, and handle `webgl === false` or `onContextLost` by falling back to `DrinkFallback`.
+- Respect `prefers-reduced-motion` via `useSyncExternalStore` in React and `setReducedMotion` on the scene API.
+- Decide layout from viewport/container dimensions and CSS `clamp()`, not user-agent sniffing.
 
-## Data and errors
+## Data, state, and errors
 
-- Validate quiz answer payloads and ingredient IDs at the entry of `buildDrinkPersona()` and `resolveDrinkLayers()`.
-- `exportDrinkCard()` catches image load failures and returns a typed result `{ ok: true, blob } | { ok: false, error }` instead of throwing unhandled rejections into the UI.
+- Keep the 10-question schema (`Q`) and 4 persona definitions (`P`) in `src/app/data.js`, typed at the boundary in `src/app/page.tsx`.
+- Guard `sessionStorage` (`whiskmith_state_v1`) and `navigator.clipboard.writeText` with `try/catch`; provide the selectable text fallback when clipboard access is blocked.
+- `exportDrinkCard()` returns a boolean indicating whether the 720×960 PNG download succeeded rather than throwing into the UI.
+
+## Accessibility and controls
+
+- Keep native `<button>` elements with visible `:focus-visible` outlines, `aria-live` status updates, and `inert` + `aria-hidden` on inactive screens.
+- Preserve keyboard shortcuts (`1`–`4` to select options, `Escape` to go back, `Enter` on intro) and focus management when advancing screens or questions.
 
 ## Tests
 
-- Tests sit beside the file they test (`*.test.ts` or `*.test.tsx`).
-- Logic that depends on time or randomness takes `now` or an RNG function as an argument so tests stay deterministic.
+- Tests sit beside the file they test (`*.test.ts` or `*.test.tsx`, e.g., `src/app/page.test.tsx`).
 - A bug fix comes with a test that fails without the fix.
 
 ## Comments and docs
 
-- A comment says why the code is the way it is, not what a standard API does.
-- No history in code comments: no dated notes, "used to", "was removed" or commit ids.
-- Docs state facts plainly. Who decided what, and when, is in git history.
-- Remove leftover code (unused files, exports, constants) instead of leaving a note that it is unused.
-- A rule goes here after the same mistake has been corrected twice.
+- Comments explain why the code is the way it is, not what a standard API does.
+- No history in code comments: no dated notes, "used to", "was removed", or commit IDs.
+- Docs state current facts plainly; history belongs in git.
+- Remove unused files, exports, and constants instead of leaving notes that they are unused.
+
+## Commit messages
+
+Use `<type>: <description>` for all commits:
+
+| Type | Used For |
+| :--- | :--- |
+| **feat** | Adding a new feature |
+| **fix** | Fixing a bug |
+| **chore** | Maintenance, dependencies, build tasks, or config updates (no production code change) |
+| **docs** | Documentation updates (README, comments) |
+| **refactor** | Code restructuring that neither fixes a bug nor adds a feature |
+| **style** | Formatting, missing semi-colons, whitespace (no code logic change) |
+| **test** | Adding or updating tests |
+| **perf** | Performance improvements |

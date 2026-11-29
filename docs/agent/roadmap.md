@@ -1,12 +1,10 @@
 # Roadmap
 
-The approved prototype is complete and is the only product runtime.
+The native React + Three.js Whisksmith experience is complete at `/`.
 
 | Task | Status |
 | --- | --- |
-| Replace legacy React/PNG application with supplied prototype | Done |
-| Remove obsolete routes, schema modules, asset trees, and generators | Done |
-| Rewrite product, architecture, and UI documentation for prototype schema | Done |
-| Verify typecheck, tests, build, and source lint | Done |
-
-No additional implementation tasks are scheduled unless the owner requests changes to the approved prototype document.
+| Native React + Three.js 10-question quiz and 4-persona result flow | Done |
+| 2D SVG WebGL fallback, PNG card export, clipboard fallback, and session persistence | Done |
+| Keyboard navigation, focus management, and reduced-motion support | Done |
+| Documentation cleanup (`README.md`, `PRODUCT.md`, `DESIGN.md`, `docs/agent/*`) | Done |

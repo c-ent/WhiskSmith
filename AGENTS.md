@@ -27,6 +27,7 @@ Ten questions map to the visual choices: morning/base, weekend/swirl, broken pla
 - Preserve native keyboard controls and reduced-motion behavior.
 - Do not reintroduce the retired PNG compositing, old ingredient catalog, or split quiz/result routes without an explicit new product decision.
 - Do not commit secrets or generated build output.
+- Format all commit messages as `<type>: <description>` using one of `feat`, `fix`, `chore`, `docs`, `refactor`, `style`, `test`, or `perf` (see `docs/agent/conventions.md`).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

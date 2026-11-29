@@ -104,10 +104,10 @@ async function exportDrinkCard(
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 720, 960);
 
-  const scale = Math.min(540 / img.width, 520 / img.height);
+  const scale = Math.min(590 / img.width, 535 / img.height);
   const drawW = img.width * scale;
   const drawH = img.height * scale;
-  ctx.drawImage(img, (720 - drawW) / 2, 70, drawW, drawH);
+  ctx.drawImage(img, (720 - drawW) / 2, 52 + (535 - drawH) / 2, drawW, drawH);
 
   ctx.fillStyle = "#f5ecdc";
   ctx.font = "600 28px Georgia, serif";
@@ -116,13 +116,13 @@ async function exportDrinkCard(
 
   ctx.textAlign = "center";
   ctx.font = "400 42px Georgia, serif";
-  ctx.fillText(personaTitle, 360, 650, 620);
+  ctx.fillText(personaTitle, 360, 665, 620);
 
   ctx.fillStyle = "#cfc2b2";
   ctx.font = "400 20px system-ui, sans-serif";
   const words = personaDescription.split(" ");
   let line = "";
-  let y = 700;
+  let y = 716;
   for (const word of words) {
     const test = line ? `${line} ${word}` : word;
     if (ctx.measureText(test).width > 560) {
@@ -137,8 +137,8 @@ async function exportDrinkCard(
 
   ctx.fillStyle = "#e8b86d";
   ctx.font = "600 16px system-ui, sans-serif";
-  ctx.fillText(ingredients.slice(0, 5).join(" · "), 360, 815, 620);
-  ctx.fillText(ingredients.slice(5).join(" · "), 360, 845, 620);
+  ctx.fillText(ingredients.slice(0, 5).join(" · "), 360, 835, 620);
+  ctx.fillText(ingredients.slice(5).join(" · "), 360, 865, 620);
 
   const link = document.createElement("a");
   link.download = "whiskmith-drink-card.png";
@@ -153,6 +153,7 @@ export default function Home() {
   const introHeadingRef = useRef<HTMLHeadingElement>(null);
   const quizHeadingRef = useRef<HTMLHeadingElement>(null);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
+  const quizChipsRef = useRef<HTMLDivElement>(null);
   const didMountFocus = useRef(false);
 
   const scene = useRef<SceneApi | null>(null);
@@ -358,12 +359,22 @@ export default function Home() {
   };
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (reducedMotion || !shellRef.current) return;
+    if (reducedMotion || event.pointerType !== "mouse" || !shellRef.current) return;
     const x = (event.clientX / window.innerWidth) * 100;
     const y = (event.clientY / window.innerHeight) * 100;
     shellRef.current.style.setProperty("--mx", `${x.toFixed(1)}%`);
     shellRef.current.style.setProperty("--my", `${y.toFixed(1)}%`);
   };
+
+  useEffect(() => {
+    const el = quizChipsRef.current;
+    if (!el || screen !== "quiz") return;
+    if (typeof el.scrollTo === "function") {
+      el.scrollTo({ left: el.scrollWidth, behavior: reducedMotion ? "auto" : "smooth" });
+    } else {
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [answers.length, screen, reducedMotion]);
 
   const [question, options] = questions[index];
   const ingredients = answers.map((answer, questionIndex) => questions[questionIndex][1][answer][1]);
@@ -436,7 +447,7 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <div className="chips">
+          <div ref={quizChipsRef} className="chips">
             {ingredients.map((ingredient, ingredientIndex) => (
               <span key={`${ingredientIndex}-${ingredient}`} className="chip">{ingredient}</span>
             ))}
