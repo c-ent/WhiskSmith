@@ -111,11 +111,16 @@ const pM=new THREE.MeshPhysicalMaterial({color:0x1a1320,roughness:.25,clearcoat:
 const pearlGeo=new THREE.SphereGeometry(.1,isMobile?14:24,isMobile?10:16);
 for(let i=0;i<30;i++){const m=new THREE.Mesh(pearlGeo,pM);const a=Math.random()*6.28,r=Math.random()*.55;m.position.set(Math.cos(a)*r,-1.35+Math.random()*.4,Math.sin(a)*r);D.add(m);pearls.push(m)}
 /* striped straw */
-const sc=document.createElement('canvas');sc.width=16;sc.height=128;const sx=sc.getContext('2d');
-const stx=new THREE.CanvasTexture(sc);stx.colorSpace=THREE.SRGBColorSpace;stx.wrapS=stx.wrapT=THREE.RepeatWrapping;stx.repeat.set(1,5);
-function setStraw(a,b){sx.fillStyle=a;sx.fillRect(0,0,16,128);sx.fillStyle=b;for(let i=-16;i<128;i+=32){sx.beginPath();sx.moveTo(0,i);sx.lineTo(16,i+10);sx.lineTo(16,i+26);sx.lineTo(0,i+16);sx.fill()}stx.needsUpdate=true}
-setStraw('#fff','#d83a3a');
-const straw=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,3.4,20),new THREE.MeshStandardMaterial({map:stx,roughness:.35}));straw.position.set(.1,.5,0);straw.rotation.z=-.1;D.add(straw);
+function makeStrawTexture(a,b){
+  const c=document.createElement('canvas');c.width=16;c.height=128;const x=c.getContext('2d');
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,5);
+  const paint=(ca,cb)=>{x.fillStyle=ca;x.fillRect(0,0,16,128);x.fillStyle=cb;for(let i=-16;i<128;i+=32){x.beginPath();x.moveTo(0,i);x.lineTo(16,i+10);x.lineTo(16,i+26);x.lineTo(0,i+16);x.fill()}tx.needsUpdate=true};
+  paint(a,b);
+  return {tx,paint};
+}
+const {tx:stx,paint:setStraw}=makeStrawTexture('#fff','#d83a3a');
+const strawGeo=new THREE.CylinderGeometry(.055,.055,3.4,20);
+const straw=new THREE.Mesh(strawGeo,new THREE.MeshStandardMaterial({map:stx,roughness:.35}));straw.position.set(.1,.5,0);straw.rotation.z=-.1;D.add(straw);
 /* garnish */
 const G={};
 G.flag=new THREE.Group();{const fc=document.createElement('canvas');fc.width=256;fc.height=160;const x=fc.getContext('2d');
@@ -158,6 +163,84 @@ const mound=new THREE.Mesh(mg,new THREE.MeshStandardMaterial({vertexColors:true,
 
 const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(grain,3));
 mound.add(new THREE.Points(gg,new THREE.PointsMaterial({size:.04,color:0xe8c49a,map:dot,alphaTest:.05,transparent:true,opacity:.65})));
+/* flanking showcase drinks for the intro screen */
+function createSideDrink({side,phase,spinDir,puree,base,drizzle,foamColor,spiceColor,crumbColor,strawColors,pearlsCount,iceCount,garnishKey}){
+  const grp=new THREE.Group();
+  const sGlass=new THREE.Mesh(glass.geometry,glass.material);sGlass.renderOrder=3;grp.add(sGlass);
+  const sShd=new THREE.Mesh(shd.geometry,shd.material);sShd.rotation.x=-Math.PI/2;sShd.position.y=-1.605;grp.add(sShd);
+  [[1.6,R(1.6)+.012,.035],[-1.55,R(-1.55)+.006,.03]].forEach(([y,r,tb])=>{
+    const tMesh=new THREE.Mesh(new THREE.TorusGeometry(r,tb,isMobile?8:12,isMobile?48:80),rgM);
+    tMesh.rotation.x=Math.PI/2;tMesh.position.y=y;tMesh.renderOrder=4;grp.add(tMesh);
+  });
+  const sLiqGeo=lg.clone();
+  const sColAttr=new THREE.BufferAttribute(new Float32Array(lCount*3),3);
+  const cP=new THREE.Color(puree),cM=new THREE.Color(base),cD=new THREE.Color(drizzle),cTmp=new THREE.Color();
+  for(let i=0;i<lCount;i++){
+    cTmp.copy(cP).lerp(MILK,lS1[i]).lerp(cP,lS2[i]).lerp(cM,lS3[i]).lerp(cD,lS4[i]);
+    sColAttr.setXYZ(i,cTmp.r,cTmp.g,cTmp.b);
+  }
+  sLiqGeo.setAttribute('color',sColAttr);
+  const sLiq=new THREE.Mesh(sLiqGeo,liq.material);sLiq.renderOrder=1;grp.add(sLiq);
+  const sFoamMat=new THREE.MeshStandardMaterial({color:foamColor,roughness:.85,envMapIntensity:.5,bumpMap:NT,bumpScale:1.2});
+  grp.add(new THREE.Mesh(fg,sFoamMat));
+  grp.add(new THREE.Mesh(swirl.geometry,sFoamMat));
+  if(spiceColor!==null){
+    grp.add(new THREE.Points(spG,new THREE.PointsMaterial({size:.09,color:spiceColor,map:dot,alphaTest:.05})));
+  }
+  if(crumbColor!==null){
+    const sCrumbMat=new THREE.MeshStandardMaterial({color:crumbColor,roughness:.8});
+    for(let i=0;i<12;i++){
+      const a=Math.random()*6.28,r=.25+Math.random()*(RI(1.12)-.4),x=Math.cos(a)*r,z=Math.sin(a)*r;
+      const cm=new THREE.Mesh(crumbGeo,sCrumbMat);
+      cm.scale.setScalar(.07+Math.random()*.05);
+      cm.position.set(x,1.12+.3*Math.sqrt(1-(r/RI(1.12))**2)+nf(x,z)+.03,z);
+      cm.rotation.set(Math.random()*3,Math.random()*3,0);
+      grp.add(cm);
+    }
+  }
+  for(let i=0;i<iceCount;i++){
+    const ic=new THREE.Mesh(iceGeo,iceM);
+    const a=Math.random()*6.28,r=Math.random()*.45;
+    ic.scale.setScalar(.34+Math.random()*.14);
+    ic.position.set(Math.cos(a)*r,-.45+Math.random()*1.0,Math.sin(a)*r);
+    ic.rotation.set(Math.random()*3,Math.random()*3,0);
+    ic.renderOrder=2;grp.add(ic);
+  }
+  for(let i=0;i<pearlsCount;i++){
+    const pr=new THREE.Mesh(pearlGeo,pM);
+    const a=Math.random()*6.28,r=Math.random()*.55;
+    pr.position.set(Math.cos(a)*r,-1.35+Math.random()*.4,Math.sin(a)*r);
+    grp.add(pr);
+  }
+  const {tx:sStx}=makeStrawTexture(strawColors[0],strawColors[1]);
+  const sStraw=new THREE.Mesh(strawGeo,new THREE.MeshStandardMaterial({map:sStx,roughness:.35}));
+  sStraw.position.set(.1,.5,0);sStraw.rotation.z=-.1;grp.add(sStraw);
+  if(garnishKey&&G[garnishKey]){
+    const gClone=G[garnishKey].clone();
+    gClone.visible=true;gClone.scale.setScalar(1);
+    grp.add(gClone);
+  }
+  const sMound=new THREE.Mesh(mg,mound.material);
+  sMound.position.y=-1.62;sMound.scale.setScalar(.86);grp.add(sMound);
+  grp.position.set(side*2.55,.92,-1.15);
+  grp.scale.setScalar(.68);
+  scene.add(grp);
+  return {group:grp,straw:sStraw,side,phase,spinDir,scaleVal:.68};
+}
+const sideDrinks=[
+  createSideDrink({
+    side:-1,phase:1.4,spinDir:-1,
+    puree:0x5b6bd0,base:0xa882c8,drizzle:0xd9487a,
+    foamColor:0xffd1dc,spiceColor:0xffffff,crumbColor:null,
+    strawColors:['#fff0f5','#d9487a'],pearlsCount:24,iceCount:4,garnishKey:'berry'
+  }),
+  createSideDrink({
+    side:1,phase:3.1,spinDir:1,
+    puree:0xf6a93b,base:0xc68b59,drizzle:0xffc94d,
+    foamColor:0xfff4dc,spiceColor:0x9c5a32,crumbColor:0xe8b85a,
+    strawColors:['#f8e4a0','#c99732'],pearlsCount:0,iceCount:8,garnishKey:'lemon'
+  })
+];
 /* dust */
 const N=isMobile?240:600,dp=new Float32Array(N*3);for(let i=0;i<N*3;i++)dp[i]=(Math.random()-.5)*14;
 const dG=new THREE.BufferGeometry();dG.setAttribute('position',new THREE.BufferAttribute(dp,3));
@@ -222,6 +305,23 @@ function frame(){
   if(!reducedMotion)spin+=S.mode==='result'?.025:.006+bump*.2;
   D.rotation.y=reducedMotion?0.25:spin+mx*.6;D.rotation.x=reducedMotion?0:my*.12;D.position.x+=((reducedMotion?0:mx*.4)-D.position.x)*(k||.05);
   mound.scale.setScalar(mound.scale.x+(m.ms-mound.scale.x)*(k||.06));
+  const introActive=S.mode==='intro',narrow=cam.aspect<.8;
+  sideDrinks.forEach(sd=>{
+    const tgtS=introActive?(narrow?.52:.68):0.001;
+    sd.scaleVal+=(tgtS-sd.scaleVal)*(k||.1);
+    sd.group.visible=sd.scaleVal>.02;
+    if(!sd.group.visible)return;
+    const tgtX=sd.side*(narrow?1.72:2.55)+(reducedMotion?0:mx*.28);
+    const tgtY=(narrow?.96:.92)+(reducedMotion?0:Math.sin(t*1.1+sd.phase)*.04);
+    const tgtZ=narrow?-1.45:-1.15;
+    sd.group.position.x+=(tgtX-sd.group.position.x)*(k||.06);
+    sd.group.position.y+=(tgtY-sd.group.position.y)*(k||.06);
+    sd.group.position.z+=(tgtZ-sd.group.position.z)*(k||.06);
+    sd.group.scale.setScalar(sd.scaleVal);
+    sd.group.rotation.y=reducedMotion?sd.side*-.25:spin*.85*sd.spinDir+sd.phase+mx*.45;
+    sd.group.rotation.x=reducedMotion?0:my*.09;
+    sd.straw.rotation.z=-.1+(reducedMotion?0:Math.sin(t*1.5+sd.phase)*.015);
+  });
   const lerpK=k||.08;
   for(const c in col){
     const cur=col[c],tg=tgt[c];
