@@ -152,17 +152,109 @@ G.berry=new THREE.Group();{
   });
 }G.berry.position.set(.52,1.56,.22);
 for(const k in G){G[k].visible=false;G[k].userData.s=0;D.add(G[k])}
-/* base mound: warm roasted cocoa/stone plinth, top at y=0 */
-const mg=new THREE.SphereGeometry(2.7,isMobile?48:80,isMobile?28:48),mp=mg.attributes.position,mcol=new Float32Array(mp.count*3);let tp=-9;
-const nz=(x,y,z)=>Math.sin(x*3.1+y*1.7)*Math.cos(z*2.9-y)+.5*Math.sin(x*7.3+z*5.1)+.06*Math.sin(x*15+z*13+y*9);
-for(let i=0;i<mp.count;i++){let x=mp.getX(i),y=mp.getY(i),z=mp.getZ(i);const k=1+.035*nz(x,y,z);x*=1.15*k;z*=1.15*k;y=(y>0?y*.85:y*.4)*k;mp.setXYZ(i,x,y,z);tp=Math.max(tp,y)}
+/* base mound: sculpted roasted-cocoa & mineral stone plinth, top at y=0 */
+const plinthSize=isMobile?256:512;
+const {plinthMap,plinthBump,plinthRough}=(()=>{
+  const cMap=document.createElement('canvas'),cBump=document.createElement('canvas'),cRough=document.createElement('canvas');
+  cMap.width=cMap.height=cBump.width=cBump.height=cRough.width=cRough.height=plinthSize;
+  const xm=cMap.getContext('2d'),xb=cBump.getContext('2d'),xr=cRough.getContext('2d');
+  xm.fillStyle='#e8ddd4';xm.fillRect(0,0,plinthSize,plinthSize);
+  xb.fillStyle='#808080';xb.fillRect(0,0,plinthSize,plinthSize);
+  xr.fillStyle='#e2e2e2';xr.fillRect(0,0,plinthSize,plinthSize);
+  // Layered mineral strata & fine stone pores
+  for(let i=0;i<plinthSize*14;i++){
+    const px=Math.random()*plinthSize,py=Math.random()*plinthSize,r=.5+Math.random()*2.2;
+    const dark=Math.random()<.55;
+    xm.fillStyle=dark?'rgba(42,26,20,.18)':'rgba(255,244,230,.16)';
+    xm.beginPath();xm.arc(px,py,r,0,6.283);xm.fill();
+    xb.fillStyle=dark?'rgba(30,30,30,.32)':'rgba(235,235,235,.26)';
+    xb.beginPath();xb.arc(px,py,r*1.1,0,6.283);xb.fill();
+  }
+  // Terrazzo / roasted cocoa & mica flecks
+  for(let i=0;i<plinthSize*1.2;i++){
+    const px=Math.random()*plinthSize,py=Math.random()*plinthSize,rx=1.2+Math.random()*3.8,ry=.8+Math.random()*2.6,ang=Math.random()*3.14;
+    const kind=Math.random();
+    xm.fillStyle=kind<.45?'rgba(62,38,28,.45)':kind<.82?'rgba(238,205,168,.38)':'rgba(210,164,112,.42)';
+    xm.beginPath();xm.ellipse(px,py,rx,ry,ang,0,6.283);xm.fill();
+    xb.fillStyle=kind<.45?'rgba(45,45,45,.45)':'rgba(230,230,230,.45)';
+    xb.beginPath();xb.ellipse(px,py,rx,ry,ang,0,6.283);xb.fill();
+    xr.fillStyle=kind>.8?'rgba(105,105,105,.65)':'rgba(220,220,220,.45)';
+    xr.beginPath();xr.ellipse(px,py,rx,ry,ang,0,6.283);xr.fill();
+  }
+  // Subtle horizontal sedimentary striations
+  for(let i=0;i<36;i++){
+    const py=Math.random()*plinthSize,h=1+Math.random()*2.5;
+    xm.fillStyle=i%2===0?'rgba(36,22,16,.1)':'rgba(255,236,214,.08)';
+    xm.fillRect(0,py,plinthSize,h);
+    xb.fillStyle=i%2===0?'rgba(55,55,55,.18)':'rgba(205,205,205,.15)';
+    xb.fillRect(0,py,plinthSize,h);
+  }
+  const prep=(canvas,isColor)=>{const t=new THREE.CanvasTexture(canvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,3);if(isColor)t.colorSpace=THREE.SRGBColorSpace;return t};
+  return {plinthMap:prep(cMap,true),plinthBump:prep(cBump,false),plinthRough:prep(cRough,false)};
+})();
+const mg=new THREE.SphereGeometry(2.7,isMobile?72:128,isMobile?48:84),mp=mg.attributes.position,mcol=new Float32Array(mp.count*3);
+const nz=(x,y,z)=>{
+  const f1=Math.sin(x*2.6+y*1.5)*Math.cos(z*2.4-y);
+  const f2=.52*Math.sin(x*6.7+z*5.3+y*2.1);
+  const f3=.24*(1-Math.abs(Math.sin(x*11.5-z*9.7+y*4.3))); // crisp ridged facets
+  const f4=.11*Math.sin(x*19.3+z*17.1+y*11.7);
+  const f5=.05*Math.cos(x*31.1-z*27.4+y*19.2);
+  return f1+f2+f3+f4+f5;
+};
+let centerTop=-9;
+for(let i=0;i<mp.count;i++){
+  let x=mp.getX(i),y=mp.getY(i),z=mp.getZ(i);
+  const rXZ=Math.hypot(x,z);
+  const nVal=nz(x,y,z);
+  // Sculpted stepped/chiseled side profile + flattened coaster plateau under the glass
+  const plateau=y>0?1-sm(.65,1.45,rXZ):0;
+  const k=1+(.052*(1-.78*plateau))*nVal;
+  x*=1.16*k;z*=1.16*k;
+  let sy=(y>0?y*.78:y*.42)*k;
+  if(y>0){
+    // Flatten the top seating area gently so it reads as a carved plinth, not a bread loaf
+    const flatY=2.12;
+    sy=sy*(1-.58*plateau)+flatY*(.58*plateau);
+    // Subtle stepped terrace ring around the outer shoulder
+    const terrace=sm(1.35,2.2,rXZ)*(1-sm(2.2,2.95,rXZ));
+    sy-=.08*terrace*(.5+.5*Math.sin(rXZ*5.5+nVal*1.8));
+  }
+  mp.setXYZ(i,x,sy,z);
+  if(Math.hypot(x,z)<.95)centerTop=Math.max(centerTop,sy);
+}
+if(centerTop<-8)centerTop=2.12;
 const grain=[];
-for(let i=0;i<mp.count;i++){const y=mp.getY(i)-tp;mp.setY(i,y);const sh=.5+.5*nz(mp.getX(i)*.7,y,mp.getZ(i)*.7);mcol.set([.16+.08*sh,.11+.06*sh,.09+.05*sh],i*3);if(y>-1.1&&Math.random()<.08)grain.push(mp.getX(i)+(Math.random()-.5)*.08,y+.02,mp.getZ(i)+(Math.random()-.5)*.08)}
+for(let i=0;i<mp.count;i++){
+  const x=mp.getX(i),y=mp.getY(i)-centerTop,z=mp.getZ(i);
+  mp.setY(i,y);
+  const rXZ=Math.hypot(x,z);
+  const n1=nz(x*.8,y,z*.8);
+  const ridge=sm(-.4,.9,n1);
+  const depthAO=sm(-1.75,-.08,y);
+  const rimGlow=sm(.88,1.55,rXZ)*(1-sm(1.6,2.6,rXZ));
+  // Rich espresso-to-roasted-cocoa-stone palette with crevice AO & warm ridge highlights
+  const rCol=.11+.13*depthAO+.08*ridge+.035*rimGlow;
+  const gCol=.075+.085*depthAO+.052*ridge+.022*rimGlow;
+  const bCol=.065+.065*depthAO+.038*ridge+.014*rimGlow;
+  mcol.set([rCol,gCol,bCol],i*3);
+  if(y>-1.05&&y<.03&&rXZ>.88&&Math.random()<.11){
+    grain.push(x+(Math.random()-.5)*.07,y+.022,z+(Math.random()-.5)*.07);
+  }
+}
 mg.setAttribute('color',new THREE.BufferAttribute(mcol,3));mg.computeVertexNormals();
-const mound=new THREE.Mesh(mg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.25}));mound.position.y=-1.62;D.add(mound);
+const mound=new THREE.Mesh(mg,new THREE.MeshStandardMaterial({
+  vertexColors:true,
+  map:plinthMap,
+  bumpMap:plinthBump,
+  bumpScale:.85,
+  roughnessMap:plinthRough,
+  roughness:.92,
+  metalness:.04,
+  envMapIntensity:.32
+}));mound.position.y=-1.62;D.add(mound);
 
 const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(grain,3));
-mound.add(new THREE.Points(gg,new THREE.PointsMaterial({size:.04,color:0xe8c49a,map:dot,alphaTest:.05,transparent:true,opacity:.65})));
+mound.add(new THREE.Points(gg,new THREE.PointsMaterial({size:.038,color:0xe8c49a,map:dot,alphaTest:.05,transparent:true,opacity:.7})));
 /* flanking showcase drinks for the intro screen */
 function createSideDrink({side,phase,spinDir,puree,base,drizzle,foamColor,spiceColor,crumbColor,strawColors,pearlsCount,iceCount,garnishKey}){
   const grp=new THREE.Group();
@@ -399,7 +491,7 @@ return {
       if(o instanceof THREE.Mesh || o instanceof THREE.Sprite || o instanceof THREE.Points){
         o.geometry?.dispose();
         const materials=Array.isArray(o.material)?o.material:[o.material];
-        materials.forEach(m=>{m.map?.dispose();m.dispose()});
+        materials.forEach(m=>{m.map?.dispose();m.bumpMap?.dispose();m.roughnessMap?.dispose();m.dispose()});
       }
     });
     scene.environment?.dispose?.();
