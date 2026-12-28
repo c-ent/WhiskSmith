@@ -8,10 +8,10 @@
   color-scheme: dark;
 
   /* Surface & ink palette */
-  --bg: #1e1715;
-  --bg-two: #352822;
-  --scrim: rgba(23, 17, 15, 0.94);
-  --scrim-mid: rgba(23, 17, 15, 0.72);
+  --bg: #090605;
+  --bg-two: #1c1411;
+  --scrim: rgba(9, 6, 5, 0.94);
+  --scrim-mid: rgba(9, 6, 5, 0.72);
   --cream: #f5ecdc;
   --cream-hover: #fff8e6;
   --ink: #241b17;

@@ -99,8 +99,8 @@ async function exportDrinkCard(
   if (!ctx) return false;
 
   const bg = ctx.createRadialGradient(360, 260, 40, 360, 480, 620);
-  bg.addColorStop(0, "#352822");
-  bg.addColorStop(1, "#1e1715");
+  bg.addColorStop(0, "#1c1411");
+  bg.addColorStop(1, "#090605");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 720, 960);
 
